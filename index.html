@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Islamic Hub — Live Demo</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#0d1b2a; --bg2:#1b263b; --accent:#00bfa6; --card:#132033; --muted:#c7d2d9;
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:linear-gradient(120deg,var(--bg1),var(--bg2));
+      color:var(--muted);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .navbar{background:rgba(10,20,30,0.6);backdrop-filter:blur(4px)}
+    .container{max-width:1100px}
+    .card{background:rgba(19,32,51,0.85);border-radius:12px;border:0}
+    .btn-accent{background:var(--accent);color:#04201b;border-radius:999px}
+    .small-muted{color:#9fb0b8}
+    .hero{padding:40px;border-radius:14px}
+    .glass{backdrop-filter:blur(6px);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+    .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+    footer{opacity:0.95}
+    #tasbihCount{font-size:1.6rem;color:var(--accent);font-weight:700}
+    .rtl{direction:rtl;text-align:right}
+    /* responsive tweaks */
+    @media (max-width:575px){ .hero { padding:24px } }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top py-2">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">Islamic Hub</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"> <span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><a class="nav-link" href="#learn">Learn</a></li>
+        <li class="nav-item"><a class="nav-link" href="#community">Community</a></li>
+        <li class="nav-item"><a class="nav-link" href="#quran">Quran</a></li>
+        <li class="nav-item"><a class="nav-link" href="#lifestyle">Lifestyle</a></li>
+        <li class="nav-item"><a class="nav-link" href="#media">Media</a></li>
+        <li class="nav-item"><a class="nav-link" href="#kids">Kids</a></li>
+        <li class="nav-item ms-2">
+          <div class="btn-group">
+            <button id="langBtn" class="btn btn-sm btn-outline-light">AR/EN</button>
+            <button id="themeBtn" class="btn btn-sm btn-outline-light">Theme</button>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="container mt-5 pt-4">
+  <div class="hero glass p-4 text-center">
+    <h1 class="display-6 fw-bold">Islamic Hub — All-in-one Demo</h1>
+    <p class="small-muted mb-2">Qur'an tools, Hadiths, prayer utilities, community features, kids corner and media — ready to deploy.</p>
+
+    <div class="d-flex justify-content-center gap-2">
+      <button class="btn btn-accent" id="btnRandomAyah">Random Ayah</button>
+      <button class="btn btn-outline-light" id="btnRandomHadith">Random Hadith</button>
+      <button class="btn btn-outline-light" id="btnKids">Kids Corner</button>
+    </div>
+
+    <div id="heroOutput" class="mt-3"></div>
+  </div>
+</header>
+
+<main class="container my-4">
+  <!-- LEARNING -->
+  <section id="learn" class="mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h3>Faith & Learning</h3>
+      <small class="small-muted">Read — Listen — Reflect</small>
+    </div>
+    <div class="feature-grid mb-3">
+      <div class="card p-3">
+        <h5>Daily Ayah & Hadith Feed</h5>
+        <div id="dailyFeed" class="small-muted small mt-2">Loading...</div>
+      </div>
+
+      <div class="card p-3">
+        <h5>Tafsir Section</h5>
+        <div id="tafsirBox" class="mt-2 small-muted">No tafsir loaded — use the Quran reader or search.</div>
+      </div>
+
+      <div class="card p-3">
+        <h5>Prophets Stories</h5>
+        <div id="prophetsList" class="mt-2 small-muted">(placeholder)</div>
+      </div>
+
+      <div class="card p-3">
+        <h5>99 Names of Allah</h5>
+        <div id="names99" class="mt-2"></div>
+      </div>
+
+      <div class="card p-3">
+        <h5>Articles & Blogs</h5>
+        <div id="articles" class="mt-2 small-muted">(placeholder CMS)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section id="community" class="mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h3>Community & Services</h3>
+      <small class="small-muted">Find & join</small>
+    </div>
+
+    <div class="feature-grid mb-3">
+      <div class="card p-3">
+        <h5>Nearby Mosque Finder</h5>
+        <p class="small-muted">Opens Google Maps searching for 'mosque near me'.</p>
+        <button class="btn btn-sm btn-outline-light" id="openMosque">Open Map</button>
+      </div>
+
+      <div class="card p-3">
+        <h5>Events Calendar</h5>
+        <div id="eventsCal" class="small-muted mt-2">(placeholder calendar)</div>
+      </div>
+
+      <div class="card p-3">
+        <h5>Charity / Donation</h5>
+        <ul class="small-muted small">
+          <li><a class="link-light" href="#" id="donateLink">Donate (placeholder)</a></li>
+        </ul>
+      </div>
+
+      <div class="card p-3">
+        <h5>Volunteer Opportunities</h5>
+        <div id="volunteerList" class="small-muted mt-2">(placeholder)</div>
+      </div>
+
+      <div class="card p-3">
+        <h5>Community Forum</h5>
+        <div id="forumPreview" class="small-muted mt-2">(forum placeholder)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QURAN & HADITH -->
+  <section id="quran" class="mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h3>Qur'an & Hadith Tools</h3>
+      <small class="small-muted">Read, search, save</small>
+    </div>
+
+    <div class="feature-grid mb-3">
+      <div class="card p-3">
+        <h5>Quran Reader (demo)</h5>
+        <p class="small-muted">Search and load sample ayah. For full integration you can use quran.api or quran.com APIs.</p>
+        <input id="ayahSearch" class="form-control form-control-sm mb-2" placeholder="Search keyword (e.g. patience)">
+        <div id="ayahResults" class="small-muted"></div>
+      </div>
+
+      <div class="card p-3">
+        <h5>Daily Hadith</h5>
+        <div id="dailyHadith" class="mt-2 small-muted">Loading...</div>
+      </div>
+
+      <div class="card p-3">
+        <h5>Save Favorites</h5>
+        <div class="mt-2">
+          <button class="btn btn-sm btn-outline-light" id="viewFavs">View Favorites</button>
+        </div>
+      </div>
+
+      <div class="card p-3">
+        <h5>Tafsir / Translation Toggle</h5>
+        <button class="btn btn-sm btn-accent" id="toggleTafsirBtn">Toggle Tafsir</button>
+      </div>
+
+      <div class="card p-3">
+        <h5>Qibla & Compass</h5>
+        <div id="qiblaBox" class="mt-2 small-muted">Click "Get Qibla" to compute direction (depends on geolocation)</div>
+        <button class="btn btn-sm btn-outline-light mt-2" id="getQibla">Get Qibla</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIFESTYLE -->
+  <section id="lifestyle" class="mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h3>Lifestyle & Growth</h3>
+      <small class="small-muted">Tools to build habit</small>
+    </div>
+
+    <div class="feature-grid mb-3">
+      <div class="card p-3">
+        <h5>Daily Duas</h5>
+        <div id="dailyDuas" class="small-muted mt-2">(placeholder)</div>
+      </div>
+
+      <div class="card p-3">
+        <h5>Prayer Tracker</h5>
+        <div id="prayerTracker" class="mt-2"></div>
+      </div>
+
+      <div class="card p-3">
+        <h5>Zakat Calculator</h5>
+        <input id="wealthInput" type="number" class="form-control form-control-sm mb-2" placeholder="Enter total wealth">
+        <button class="btn btn-sm btn-accent" id="calcZakatBtn">Calculate Zakat (2.5%)</button>
+        <div id="zakatResult" class="mt-2 small-muted"></div>
+      </div>
+
+      <div class="card p-3">
+        <h5>Fasting Reminder</h5>
+        <div id="ramadanTimer" class="mt-2 small-muted">Loading timer...</div>
+      </div>
+
+      <div class="card p-3">
+        <h5>Quotes & Gratitude</h5>
+        <textarea id="gratitude" rows="3" class="form-control form-control-sm" placeholder="Write one thing you're grateful for..."></textarea>
+        <button class="btn btn-sm btn-outline-light mt-2" id="saveGrat">Save</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEDIA -->
+  <section id="media" class="mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h3>Media & Inspiration</h3>
+      <small class="small-muted">Listen — Watch — Read</small>
+    </div>
+
+    <div class="feature-grid mb-3">
+      <div class="card p-3">
+        <h5>Gallery</h5>
+        <div id="gallery" class="mt-2 small-muted">(images placeholder)</div>
+      </div>
+
+      <div class="card p-3">
+        <h5>Podcasts & Nasheeds</h5>
+        <audio controls class="w-100" id="audioPlayer"><source src="" type="audio/mpeg">No audio loaded</audio>
+      </div>
+
+      <div class="card p-3">
+        <h5>YouTube Lectures</h5>
+        <div class="mt-2 small-muted">(embed playlist iframe in production)</div>
+      </div>
+
+      <div class="card p-3">
+        <h5>Books (PDF)</h5>
+        <div class="mt-2 small-muted">(link PDFs ensuring copyright)</div>
+      </div>
+
+      <div class="card p-3">
+        <h5>3D View</h5>
+        <div class="mt-2 small-muted">(optional iframe / embed)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KIDS -->
+  <section id="kids" class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h3>Kids & Education</h3>
+      <small class="small-muted">Fun, safe learning</small>
+    </div>
+
+    <div class="feature-grid mb-3">
+      <div class="card p-3">
+        <h5>Kids Corner</h5>
+        <div class="small-muted mt-2">Stories and dua flashcards (placeholder)</div>
+      </div>
+
+      <div class="card p-3">
+        <h5>Arabic Letters (Audio)</h5>
+        <div id="arabicLetters" class="mt-2 small-muted">(placeholder letters)</div>
+      </div>
+
+      <div class="card p-3">
+        <h5>Kids Quiz</h5>
+        <div id="quizBox" class="mt-2"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="container mb-5">
+  <div class="card p-3 text-center small-muted">
+    Islamic Hub — demo • To go live: deploy this file to GitHub Pages, Netlify or Vercel. For production, add server-side APIs, user auth and moderation.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* ---------- Data (demo) ---------- */
+const ayahs = [
+  'Indeed, Allah is with the patient. (Quran 2:153)',
+  'So remember Me; I will remember you. (Quran 2:152)',
+  'And He found you lost and guided you. (Quran 93:7)'
+];
+const hadiths = [
+  'Actions are judged by intentions. — Prophet Muhammad ﷺ',
+  'The best among you are those who learn the Qur’an and teach it. — Prophet Muhammad ﷺ',
+  'Smiling in the face of your brother is charity. — Prophet Muhammad ﷺ'
+];
+const names99 = [
+  {ar:'الرَّحْمَـنُ', en:'Ar-Rahman', meaning:'The Most Merciful'},
+  {ar:'الرَّحِيمُ', en:'Ar-Raheem', meaning:'The Most Compassionate'},
+  {ar:'الْمَلِكُ',  en:'Al-Malik',  meaning:'The King'}
+];
+const quiz = [
+  {q:'Who is the final Prophet?', a:['Musa','Muhammad','Isa'], correct:1},
+  {q:'Which book was revealed to Muhammad ﷺ?', a:['Bible','Quran','Torah'], correct:1},
+  {q:'What is the declaration of faith (Shahada)?', a:['I testify...', 'I pray...', 'I give zakat...'], correct:0}
+];
+
+/* ---------- Helpers ---------- */
+function byId(id){ return document.getElementById(id); }
+function rnd(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function safeFetch(url, onSuccess, onFail){
+  fetch(url).then(r=>{
+    if(!r.ok) throw new Error('Network');
+    return r.json();
+  }).then(onSuccess).catch(onFail);
+}
+
+/* ---------- Small working widgets ---------- */
+document.addEventListener('DOMContentLoaded', ()=>{
+  // hero buttons
+  byId('btnRandomAyah').addEventListener('click', ()=> {
+    byId('heroOutput').innerHTML = `<div class="card p-3 mt-2"><strong>Ayah</strong><div class="mt-2">${rnd(ayahs)}</div><div class="mt-2"><button class="btn btn-sm btn-outline-light" onclick="saveFav('ayah', '${stringEscape(rnd(ayahs))}')">Save</button></div></div>`;
+  });
+  byId('btnRandomHadith').addEventListener('click', ()=> {
+    byId('heroOutput').innerHTML = `<div class="card p-3 mt-2"><strong>Hadith</strong><div class="mt-2">${rnd(hadiths)}</div><div class="mt-2"><button class="btn btn-sm btn-outline-light" onclick="saveFav('hadith', '${stringEscape(rnd(hadiths))}')">Save</button></div></div>`;
+  });
+  byId('btnKids').addEventListener('click', ()=> location.hash='#kids');
+
+  // render names
+  const nbox = byId('names99'); nbox.innerHTML = '';
+  names99.forEach(n=>{
+    const b = document.createElement('button'); b.className='btn btn-sm btn-outline-light m-1';
+    b.textContent = n.en; b.title = `${n.ar} — ${n.meaning}`;
+    b.addEventListener('click', ()=> alert(`${n.en} — ${n.meaning}\nArabic: ${n.ar}`));
+    nbox.appendChild(b);
+  });
+
+  // daily feed
+  byId('dailyFeed').innerText = `${rnd(ayahs)} — Hadith: ${rnd(hadiths)}`;
+
+  // daily hadith element
+  byId('dailyHadith').innerText = rnd(hadiths);
+
+  // render quiz
+  renderQuiz();
+
+  // render prayer tracker UI
+  renderPrayerTracker();
+
+  // load hijri & prayer times (try)
+  loadHijri();
+  getPrayerTimes();
+
+  // button bindings
+  byId('openMosque').addEventListener('click', ()=> window.open('https://www.google.com/maps/search/' + encodeURIComponent('mosque near me'), '_blank'));
+  byId('calcZakatBtn').addEventListener('click', calcZakat);
+  byId('saveGrat').addEventListener('click', saveGratitude);
+  byId('viewFavs').addEventListener('click', viewFavorites);
+  byId('toggleTafsirBtn').addEventListener('click', toggleTafsir);
+  byId('getQibla').addEventListener('click', computeQibla);
+
+  // simple lang/theme
+  byId('langBtn').addEventListener('click', ()=> {
+    const isRtl = document.documentElement.dir === 'rtl';
+    document.documentElement.dir = isRtl ? 'ltr' : 'rtl';
+    document.body.classList.toggle('rtl', !isRtl);
+    byId('langBtn').innerText = isRtl ? 'AR/EN' : 'EN/AR';
+  });
+  byId('themeBtn').addEventListener('click', ()=> {
+    const light = document.body.classList.toggle('light-mode');
+    byId('themeBtn').innerText = light ? 'Light' : 'Dark';
+    // quick light-mode styling
+    if(light){ document.body.style.filter = 'brightness(1.05)'; } else { document.body.style.filter = ''; }
+  });
+
+  // search ayah
+  byId('ayahSearch').addEventListener('input', onAyahSearch);
+});
+
+/* ---------- Utility functions ---------- */
+function stringEscape(s){
+  return (''+s).replace(/'/g,"\\'").replace(/"/g,'\\"').replace(/\n/g,' ');
+}
+
+/* ---------- Favorites ---------- */
+function saveFav(kind,text){
+  const favs = JSON.parse(localStorage.getItem('favs')||'[]');
+  favs.push({kind,text,date:new Date().toISOString()});
+  localStorage.setItem('favs', JSON.stringify(favs));
+  alert('Saved to favorites');
+}
+function viewFavorites(){
+  const favs = JSON.parse(localStorage.getItem('favs')||'[]');
+  if(!favs.length) return alert('No favorites yet');
+  let s = 'Favorites:\\n';
+  favs.forEach((f,i)=> s += `${i+1}. [${f.kind}] ${f.text}\\n`);
+  alert(s);
+}
+
+/* ---------- Quiz (kids) ---------- */
+function renderQuiz(){
+  const box = byId('quizBox'); box.innerHTML = '';
+  quiz.forEach((q,i)=>{
+    const wrapper = document.createElement('div'); wrapper.className='mb-2';
+    const title = document.createElement('div'); title.innerHTML = `<strong>${i+1}. ${q.q}</strong>`; wrapper.appendChild(title);
+    q.a.forEach((opt,j)=>{
+      const id = `q${i}o${j}`;
+      const label = document.createElement('label'); label.className='d-block small-muted';
+      label.innerHTML = `<input type="radio" name="q${i}" value="${j}" id="${id}"> ${opt}`;
+      wrapper.appendChild(label);
+    });
+    box.appendChild(wrapper);
+  });
+  const btn = document.createElement('button'); btn.className='btn btn-sm btn-accent'; btn.textContent='Submit Quiz';
+  btn.addEventListener('click', submitQuiz);
+  box.appendChild(btn);
+}
+function submitQuiz(){
+  let score = 0;
+  quiz.forEach((q,i)=>{
+    const sel = document.querySelector(`input[name=q${i}]:checked`);
+    if(sel && Number(sel.value) === q.correct) score++;
+  });
+  alert(`Score: ${score}/${quiz.length}`);
+}
+
+/* ---------- Prayer Tracker ---------- */
+function renderPrayerTracker(){
+  const el = byId('prayerTracker');
+  const days = JSON.parse(localStorage.getItem('prayerLog')||'{}');
+  const today = new Date().toDateString();
+  const performed = days[today] || [];
+  let html = '<div class="small-muted">Today\'s prayers</div><div class="d-flex gap-1 mt-2 flex-wrap">';
+  ['Fajr','Dhuhr','Asr','Maghrib','Isha'].forEach(p=>{
+    const done = performed.includes(p);
+    const btn = `<button class="btn btn-sm ${done ? 'btn-accent' : 'btn-outline-light'}" onclick="togglePrayer('${p}')">${p}</button>`;
+    html += btn;
+  });
+  html += '</div>';
+  el.innerHTML = html;
+}
+function togglePrayer(prayer){
+  const key = new Date().toDateString();
+  const days = JSON.parse(localStorage.getItem('prayerLog')||'{}');
+  days[key] = days[key] || [];
+  const idx = days[key].indexOf(prayer);
+  if(idx > -1) days[key].splice(idx,1); else days[key].push(prayer);
+  localStorage.setItem('prayerLog', JSON.stringify(days));
+  renderPrayerTracker();
+}
+
+/* ---------- Zakat ---------- */
+function calcZakat(){
+  const v = Number(byId('wealthInput').value || 0);
+  if(!v || v <= 0){ byId('zakatResult').textContent = 'Enter a valid amount'; return; }
+  const zakat = (v * 0.025).toFixed(2);
+  byId('zakatResult').textContent = `Zakat (2.5%): ${zakat}`;
+}
+
+/* ---------- Gratitude ---------- */
+function saveGratitude(){
+  const t = byId('gratitude').value.trim();
+  if(!t) return alert('Write something to save');
+  const arr = JSON.parse(localStorage.getItem('grat')||'[]');
+  arr.push({text:t,date:new Date().toISOString()});
+  localStorage.setItem('grat', JSON.stringify(arr));
+  alert('Saved gratitude');
+  byId('gratitude').value = '';
+}
+
+/* ---------- Tafsir Toggle (demo) ---------- */
+let tafsirShown = false;
+function toggleTafsir(){
+  tafsirShown = !tafsirShown;
+  byId('tafsirBox').textContent = tafsirShown ? 'Short tafsir (demo): This verse indicates patience and remembrance of Allah.' : 'Tafsir hidden';
+}
+
+/* ---------- Hijri & Prayer Times (AlAdhan API) ---------- */
+function loadHijri(){
+  safeFetch('https://api.aladhan.com/v1/gToH', data=>{
+    try{
+      const d = data.data.hijri;
+      // set hijri text in the learn card (if exists)
+      const el = document.getElementById('dailyFeed');
+      if(el) el.innerText = `${d.date} — ${d.month.en} AH — daily: ${rnd(ayahs)}`;
+    }catch(e){}
+  }, ()=>{ /* silent failure */ });
+}
+
+function getPrayerTimes(){
+  if(!navigator.geolocation) { byId('prayerTracker').insertAdjacentHTML('afterend','<div class="small-muted">Geolocation not supported</div>'); return; }
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const lat = pos.coords.latitude, lon = pos.coords.longitude;
+    safeFetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=2`, data=>{
+      try{
+        const times = data.data.timings;
+        let html = '';
+        for(const t in times) html += `<div><strong>${t}</strong>: ${times[t]}</div>`;
+        byId('prayerTracker').insertAdjacentHTML('afterend', `<div class="card p-3 mt-2"><h6>Prayer Times</h6>${html}</div>`);
+      }catch(e){}
+    }, ()=> { byId('prayerTracker').insertAdjacentHTML('afterend','<div class="small-muted mt-2">Prayer times unavailable</div>'); });
+  }, err=>{
+    byId('prayerTracker').insertAdjacentHTML('afterend','<div class="small-muted mt-2">Location permission denied</div>');
+  }, {timeout:10000});
+}
+
+/* ---------- Qibla (bearing calc) ---------- */
+function computeQibla(){
+  if(!navigator.geolocation) return alert('Geolocation required for Qibla');
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const userLat = toRad(pos.coords.latitude), userLon = toRad(pos.coords.longitude);
+    // Kabah coords:
+    const kabLat = toRad(21.422487), kabLon = toRad(39.826206);
+    const y = Math.sin(kabLon - userLon) * Math.cos(kabLat);
+    const x = Math.cos(userLat)*Math.sin(kabLat) - Math.sin(userLat)*Math.cos(kabLat)*Math.cos(kabLon - userLon);
+    let brng = Math.atan2(y, x);
+    brng = (toDeg(brng) + 360) % 360;
+    byId('qiblaBox').textContent = `Qibla bearing: ${brng.toFixed(2)}° (from North)`;
+  }, ()=>alert('Permission denied for location'));
+}
+function toRad(d){ return d * Math.PI / 180; }
+function toDeg(r){ return r * 180 / Math.PI; }
+
+/* ---------- Ayah search (simple client-side demo) ---------- */
+function onAyahSearch(e){
+  const q = (e.target.value||'').trim().toLowerCase();
+  const out = byId('ayahResults');
+  if(!q){ out.innerHTML=''; return; }
+  const found = ayahs.filter(a => a.toLowerCase().includes(q));
+  out.innerHTML = found.length ? found.map(a=>`<div class="small-muted">${a} <button class="btn btn-sm btn-outline-light btn-xs" onclick="saveFav('ayah','${stringEscape(a)}')">Save</button></div>`).join('') : '<div class="small-muted">No matches found (demo)</div>';
+}
+
+/* ---------- simple helpers ---------- */
+function safeText(s){ return String(s||''); }
+
+/* ---------- small fallback timers (ramadan demo) ---------- */
+(function startDemoTimer(){
+  // demo: 3 days ahead
+  const target = new Date(Date.now() + 3*24*3600*1000);
+  const el = byId('ramadanTimer');
+  setInterval(()=>{
+    const diff = target - Date.now();
+    if(diff <= 0) { el.textContent = 'Event started'; return; }
+    const d = Math.floor(diff/86400000);
+    const h = Math.floor((diff%86400000)/3600000);
+    const m = Math.floor((diff%3600000)/60000);
+    el.textContent = `Starts in ${d}d ${h}h ${m}m (demo)`;
+  }, 1000);
+})();
+
+</script>
+</body>
+</html>
